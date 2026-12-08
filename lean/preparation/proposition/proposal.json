@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $j\\ge 0$ use the polynomial term as written, with term $1$ at $j=0$.",
+      "id": "positive-terms",
+      "lean_fragment": "∑ j ∈ Finset.range (m + 1),\n    coeff m ((X : ℂ⟦X⟧) ^ j * (C (Real.sqrt 2 : ℂ) + X ^ j) ^ (2 * j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x^{2k^2-k}\\big((1+cx^k)^{2k}\\big)^{-1}",
+      "id": "negative-terms",
+      "lean_fragment": "∑ k ∈ Finset.Icc 1 m,\n    coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) *\n      ((1 + C (Real.sqrt 2 : ℂ) * X ^ k) ^ (2 * k))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(p)=p\\,2^{(p-1)/2}+2^p.",
+      "id": "prime-formula",
+      "lean_fragment": "∀ p : ℕ, p.Prime → 3 < p →\n    a363561Coeff p = (p : ℂ) * (2 : ℂ) ^ ((p - 1) / 2) + (2 : ℂ) ^ p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f4626db0b9554fb944212ea7189a333df8bb1a8",
+  "reading": {
+    "en": {
+      "contribution": "The coefficientwise interpretation gives a total complex coefficient sequence. At p>3 only the positive index p and negative index -1 contribute, yielding the claimed formula.",
+      "credit": "Paul D. Hanna, OEIS A363561 revision 3 (August 1, 2023), NAME and FORMULA, current revision 17. TrureTuring issue #18664 credits its Claude Code orchestrator (Opus 5.5) with the written proof, and PR #20289 credits the codex-cli formalization.",
+      "motivation": "Hanna's conjecture asks for an exact coefficient formula at prime indices of a bilateral formal generating function.",
+      "statement": "Let $c=\\sqrt{2}$ be the positive real square root viewed in $\\mathbb C$. Define $a(m)=[x^m]A(x)$ for $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$, where\n$$A(x)=\\sum_{j\\in\\mathbb Z}x^j(c+x^j)^{2j}$$\nis interpreted coefficientwise in $\\mathbb C[[x]]$. For $j\\ge 0$ use the polynomial term as written, with term $1$ at $j=0$. For $j=-k$ with $k\\ge 1$, use\n$$x^{2k^2-k}\\big((1+cx^k)^{2k}\\big)^{-1}.$$\nThe series being inverted has constant coefficient $1$. At degree $m$, sum the coefficients from $0\\le j\\le m$ and $1\\le k\\le m$. All other terms have order greater than $m$.\n\nProve that for every prime $p>3$,\n$$a(p)=p\\,2^{(p-1)/2}+2^p.$$",
+      "title": "Hanna's A363561 prime-index coefficient formula"
+    },
+    "zh": {
+      "contribution": "按次数逐项求系数得到定义在所有自然数上的复数数列。质数 p 大于 3 时，正指标 p 与负指标 −1 的两项贡献即给出原式。",
+      "credit": "Paul D. Hanna 于 2023 年 8 月 1 日在 OEIS A363561 第 3 版加入猜想，第 17 版 NAME 和 FORMULA 栏保留原式。书面解答归功于 TrureTuring #18664 的 Claude Code orchestrator (Opus 5.5)，Lean 形式化归功于 #20289 的 codex-cli。",
+      "motivation": "Hanna 猜想给出了双边形式生成函数在质数下标处的系数精确公式。",
+      "statement": "取 $c=\\sqrt{2}$ 为正实平方根，并将其视为复数。对 $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$，令 $a(m)=[x^m]A(x)$，其中双边和\n$$A(x)=\\sum_{j\\in\\mathbb Z}x^j(c+x^j)^{2j}$$\n在 $\\mathbb C[[x]]$ 中逐系数解释。对 $j\\ge 0$，使用上式的多项式项，其中 $j=0$ 的项为 $1$。对 $j=-k$ 且 $k\\ge 1$，使用\n$$x^{2k^2-k}\\big((1+cx^k)^{2k}\\big)^{-1}.$$\n取逆的级数的常数项为 $1$。求 $m$ 次系数时，累加 $0\\le j\\le m$ 和 $1\\le k\\le m$ 的各项贡献。其余各项的阶均大于 $m$。\n\n证明对每个质数 $p>3$，\n$$a(p)=p\\,2^{(p-1)/2}+2^p.$$",
+      "title": "Hanna 的 OEIS A363561 质数下标系数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-042909-CA21-HannaA363561PrimeIndexCoefficientFormula",
+  "review_scope": {
+    "boundary_cases": "The offset is zero with a(0)=1. The prime guard begins at p=5. p=3 has a(3)=15, one more than the prime formula evaluated at 3.",
+    "correspondence": {
+      "conclusion": "At every such prime p, a(p)=p*2^((p-1)/2)+2^p.",
+      "correspondence": "The algebraic factorization of negative-index terms and their order show the finite coefficient sums agree with the bilateral expression degree by degree. The target uses the exact coefficient function and guard.",
+      "definitions": "For c=positive sqrt(2), expand positive indices polynomially and negative indices as x^(2k²-k) times the inverse of (1+c x^k)^(2k). Sum ordinary coefficients through degree m.",
+      "hypotheses": "Natural m starts at zero. p is a natural prime with 3<p.",
+      "reviewer": "site-review-j49E3lYuR44KK4_n2qAKbYuvYZgnxUSd2ieEiaPmmQE",
+      "scope": "The prime-index conjecture A363561-2. The separate power-of-two conjecture and six conjectures of A363558, A363559 and A363569 have distinct records.",
+      "source_statement": "OEIS A363561 revision 17, %N, %O, %F (1.a), last %F: a(p) = p*2^((p-1)/2) + 2^p for primes p > 3 (conjecture). First present in revision 3."
+    },
+    "dependencies": "Mathlib formal power series, complex square root and natural primality. Independent Lean 4.35.0 compilation with pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and TrureTuring 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f verified Iff.rfl and the complete result.",
+    "domains": "Natural coefficient indices, integer summand indices, formal power series over C, c=positive real sqrt(2) viewed in C.",
+    "nonvacuity": "The finite sums and unit denominators define every coefficient. p=5 is an eligible prime. The pinned theorem gives a proof for all eligible p.",
+    "preparer": "site-publication-0f4626db0b9554fb944212ea7189a333df8bb1a8",
+    "reviewer": "site-review-j49E3lYuR44KK4_n2qAKbYuvYZgnxUSd2ieEiaPmmQE",
+    "source_sha256": "d2b6b57adb0af631516d504237c42ba4be53dd1affd7eaca295d80b90168aee3",
+    "target_digest": "bc82cf5046f30f742f3071aa639b88950b7de8516a5bef86d9169dcea660f266"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A363561, NAME (%N), OFFSET (%O), FORMULA (%F) (1.a) and the final line “a(p) = p*2^((p-1)/2) + 2^p for primes p > 3 (conjecture).”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture. TrureTuring issue #18664 credits its Claude Code orchestrator (Anthropic Claude Opus 5.5) with the written proof, posted by the GitHub account ElonSG. TrureTuring's PR #20289 credits codex-cli for the Lean formalization. The result is D5.S1.Recurrence.HannaBilateral.OeisA363561Prime.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "revision": "0f4626db0b9554fb944212ea7189a333df8bb1a8",
+    "sha256": "d2b6b57adb0af631516d504237c42ba4be53dd1affd7eaca295d80b90168aee3"
+  },
+  "source_digest": "d2b6b57adb0af631516d504237c42ba4be53dd1affd7eaca295d80b90168aee3",
+  "sources": {
+    "README.md": {
+      "sha256": "d2b6b57adb0af631516d504237c42ba4be53dd1affd7eaca295d80b90168aee3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Analysis.Complex.Basic\nimport Mathlib.Data.Nat.Prime.Defs\n\nopen PowerSeries\n\n/-- The degree-m coefficient of the A363561 bilateral generating function over ℂ. -/\nnoncomputable def a363561Coeff (m : ℕ) : ℂ :=\n  (∑ j ∈ Finset.range (m + 1),\n    coeff m ((X : ℂ⟦X⟧) ^ j * (C (Real.sqrt 2 : ℂ) + X ^ j) ^ (2 * j))) +\n  ∑ k ∈ Finset.Icc 1 m,\n    coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) *\n      ((1 + C (Real.sqrt 2 : ℂ) * X ^ k) ^ (2 * k))⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → 3 < p →\n    a363561Coeff p = (p : ℂ) * (2 : ℂ) ^ ((p - 1) / 2) + (2 : ℂ) ^ p\n",
+    "state": "preparing",
+    "target_digest": "bc82cf5046f30f742f3071aa639b88950b7de8516a5bef86d9169dcea660f266"
+  },
+  "target_id": "proposition"
+}

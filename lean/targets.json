@@ -24,6 +24,30 @@
           "value": "该公式把每个大于三的质数次系数写成双边生成函数中两项贡献的和。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset is zero with a(0)=1. The prime guard begins at p=5. p=3 has a(3)=15, one more than the prime formula evaluated at 3.",
+        "correspondence": {
+          "conclusion": "At every such prime p, a(p)=p*2^((p-1)/2)+2^p.",
+          "correspondence": "The algebraic factorization of negative-index terms and their order show the finite coefficient sums agree with the bilateral expression degree by degree. The target uses the exact coefficient function and guard.",
+          "definitions": "For c=positive sqrt(2), expand positive indices polynomially and negative indices as x^(2k²-k) times the inverse of (1+c x^k)^(2k). Sum ordinary coefficients through degree m.",
+          "hypotheses": "Natural m starts at zero. p is a natural prime with 3<p.",
+          "reviewer": "site-review-j49E3lYuR44KK4_n2qAKbYuvYZgnxUSd2ieEiaPmmQE",
+          "scope": "The prime-index conjecture A363561-2. The separate power-of-two conjecture and six conjectures of A363558, A363559 and A363569 have distinct records.",
+          "source_statement": "OEIS A363561 revision 17, %N, %O, %F (1.a), last %F: a(p) = p*2^((p-1)/2) + 2^p for primes p > 3 (conjecture). First present in revision 3."
+        },
+        "dependencies": "Mathlib formal power series, complex square root and natural primality. Independent Lean 4.35.0 compilation with pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and TrureTuring 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f verified Iff.rfl and the complete result.",
+        "domains": "Natural coefficient indices, integer summand indices, formal power series over C, c=positive real sqrt(2) viewed in C.",
+        "evidence": {
+          "audit_sha256": "7fc84ed03629aa5bc046d8a9f7f3ab916287a9fa4cca6f29646872010c7e142c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69425ad334d2010af1d66458935aafde29077ae6ee79030eff6a3d8d6efffd8d"
+        },
+        "nonvacuity": "The finite sums and unit denominators define every coefficient. p=5 is an eligible prime. The pinned theorem gives a proof for all eligible p.",
+        "preparer": "site-publication-0f4626db0b9554fb944212ea7189a333df8bb1a8",
+        "reviewer": "site-review-j49E3lYuR44KK4_n2qAKbYuvYZgnxUSd2ieEiaPmmQE",
+        "source_sha256": "d2b6b57adb0af631516d504237c42ba4be53dd1affd7eaca295d80b90168aee3",
+        "target_digest": "bc82cf5046f30f742f3071aa639b88950b7de8516a5bef86d9169dcea660f266"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0f4626db0b9554fb944212ea7189a333df8bb1a8",
         "sha256": "d2b6b57adb0af631516d504237c42ba4be53dd1affd7eaca295d80b90168aee3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc82cf5046f30f742f3071aa639b88950b7de8516a5bef86d9169dcea660f266"
     }
   }
