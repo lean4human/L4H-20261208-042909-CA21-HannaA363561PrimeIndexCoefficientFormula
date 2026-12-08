@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "j=0 contributes 1 at m=0 and zero at higher degrees. j>m contributes zero.",
+      "clause": "positive-terms",
+      "conclusion": "The polynomial summand has order at least j and contributes precisely the displayed coefficient.",
+      "definitions": "c is the positive real square root of 2 in C, coeff m selects the ordinary degree-m coefficient.",
+      "dependencies": "OEIS A363561 rev17 NAME and %F (1.a), offset 0,2. PowerSeries coefficients over C.",
+      "hypotheses": "Nonnegative integer j, including zero.",
+      "nonvacuity": "The finite sum defines a value for every m.",
+      "quantifiers": "Every natural degree m has the prescribed coefficient.",
+      "scope_and_credit": "Paul D. Hanna's original sequence. This clause specifies its nonnegative summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 Icc 1 0 is empty. If k>m, order 2k²-k≥k>m.",
+      "clause": "negative-terms",
+      "conclusion": "The reciprocal exists as a formal power series. Truncation at k≤m preserves the full coefficient.",
+      "definitions": "Factor c+x^(-k)=x^(-k)(1+cx^k) to obtain x^(2k²-k) times the formal inverse.",
+      "dependencies": "OEIS A363561 %F (1.a), algebra of formal power series. Independent Lean checks verify omitted terms vanish and denominator constant coefficient.",
+      "hypotheses": "k≥1, so the denominator has constant coefficient 1 and 2k²-k≥k.",
+      "nonvacuity": "The inverse has constant coefficient one. No existential choice of sequence is used.",
+      "quantifiers": "Every negative integer j is uniquely j=-k, k positive.",
+      "scope_and_credit": "This is the negative-index part of Hanna's original generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=5 gives 52, as in the OEIS data. p=3 and p=2 are excluded by the explicit source guard; the p=3 coefficient is 15.",
+      "clause": "prime-formula",
+      "conclusion": "The displayed complex equality is identical to the original formula, with the integer RHS embedded into C.",
+      "definitions": "The same fixed A363561 coefficient function appears on the left. The exponent uses natural division, exact for odd p.",
+      "dependencies": "OEIS A363561 final %F, first added by Hanna in rev3. Pinned OeisA363561Prime.result proves the exact target.",
+      "hypotheses": "Nat.Prime p and 3<p, exactly the source guard.",
+      "nonvacuity": "There are eligible primes including 5 and 7. The function is total on all m.",
+      "quantifiers": "The statement universally quantifies over natural p, with primality and the strict lower bound p>3 as antecedents.",
+      "scope_and_credit": "A363561-2 alone. The distinct A363561-1 asks about powers of two. The written proof is credited to TrureTuring's Claude Code orchestrator in issue #18664, Lean and Scribe to codex-cli in PR #20289.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69425ad334d2010af1d66458935aafde29077ae6ee79030eff6a3d8d6efffd8d",
+  "repository": "lean4human/L4H-20261208-042909-CA21-HannaA363561PrimeIndexCoefficientFormula",
+  "reviewer_operation": "site-review-j49E3lYuR44KK4_n2qAKbYuvYZgnxUSd2ieEiaPmmQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the current A363561 internal entry and revision 3 history, checked the fixed TrureTuring dossier and Blueprint, compared all eight explicitly marked conjectures across the four OEIS entries, and independently compared the deployed immutable README and Target.lean. The parameter, offset, formal expansion, both index ranges, prime guard and right-hand side agree. The original conjecture was added by Paul D. Hanna on August 1, 2023. The mathematical proof and formalization credit match issue #18664 and PR #20289. The independent Lean compilation of the immutable target with the exact pinned upstream sources confirms definitional equivalence of the coefficient and full proposition. The separate power-of-two formula and the sibling parameter choices have distinct mathematical scopes.",
+  "source_digest": "d2b6b57adb0af631516d504237c42ba4be53dd1affd7eaca295d80b90168aee3",
+  "target_id": "proposition"
+}
